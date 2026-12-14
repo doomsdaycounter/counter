@@ -12,11 +12,17 @@ $premiereIso = $premiere->format(DateTimeInterface::ATOM);
   <meta name="theme-color" content="#030704">
   <meta name="description" content="A Philippine-time countdown to December 16, 2026.">
   <title>Doomsday Is Coming</title>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5TLJS6GT"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+    if (window.location.hostname === 'doomsdaycounter.github.io') {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function(){dataLayer.push(arguments);};
+      window.gtag('js', new Date());
+
+      const gtmScript = document.createElement('script');
+      gtmScript.async = true;
+      gtmScript.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5TLJS6GT';
+      document.head.appendChild(gtmScript);
+    }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
