@@ -37,8 +37,8 @@ function halfHourImageIndex() {
   return Math.floor(Date.now() / 1_800_000) % backgrounds.length;
 }
 
-function showScheduledBackground(instant = false, forcedIndex = null) {
-  const nextIndex = forcedIndex ?? halfHourImageIndex();
+function showScheduledBackground(instant = false) {
+  const nextIndex = halfHourImageIndex();
   if (nextIndex === currentBackgroundIndex) return;
 
   const incomingLayer = backgroundLayers[instant ? visibleBackgroundLayer : 1 - visibleBackgroundLayer];
@@ -202,6 +202,6 @@ function scheduleCountdownUpdate() {
 }
 
 createParticles();
-showScheduledBackground(true, 0);
+showScheduledBackground(true);
 scheduleBackgroundChange();
 scheduleCountdownUpdate();
