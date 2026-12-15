@@ -110,6 +110,12 @@ h1 {
   white-space: nowrap;
 }
 
+.hero.is-finale .clock__number,
+.hero.is-finale .clock__separator {
+  color: var(--green);
+  text-shadow: 0 0 24px rgba(168, 255, 106, 0.28);
+}
+
 .clock {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr) auto) minmax(0, 1fr);
