@@ -13,7 +13,8 @@ $premiereIso = $premiere->format(DateTimeInterface::ATOM);
   <meta name="description" content="A Philippine-time countdown to December 16, 2026.">
   <title>Doomsday Is Coming</title>
   <script>
-    if (window.location.hostname === 'doomsdaycounter.github.io') {
+    const isDemoPreview = new URLSearchParams(window.location.search).has('demo');
+    if (window.location.hostname === 'doomsdaycounter.github.io' && !isDemoPreview) {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function(){dataLayer.push(arguments);};
       window.gtag('js', new Date());

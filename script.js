@@ -1,6 +1,9 @@
 // The PHP page provides an ISO 8601 timestamp with the Asia/Manila offset.
 const premiereValue = document.querySelector(".hero")?.dataset.premiere;
-const TARGET_DATE = new Date(premiereValue);
+const DEMO_MODE = new URLSearchParams(window.location.search).has("demo");
+const TARGET_DATE = DEMO_MODE
+  ? new Date(Date.now() + 4_000)
+  : new Date(premiereValue);
 
 const elements = {
   months: document.querySelector("#months"),
