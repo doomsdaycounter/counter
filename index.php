@@ -66,21 +66,23 @@ $premiereIso = $premiere->format(DateTimeInterface::ATOM);
         </div>
       </div>
 
-      <p class="released" id="released" hidden>Now Showing</p>
     </section>
 
     <div class="audio-controls">
-      <button class="sound-toggle" type="button" aria-label="Turn ticking sound off" aria-pressed="true">
+      <button class="sound-toggle" type="button" aria-label="Turn sound off" aria-pressed="true">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path class="sound-toggle__speaker" d="M4 9v6h4l5 4V5L8 9H4Z" />
           <path class="sound-toggle__waves" d="M16 8.2a5 5 0 0 1 0 7.6M18.8 5.5a9 9 0 0 1 0 13" />
           <path class="sound-toggle__mute" d="m16.5 9 5 5m0-5-5 5" />
         </svg>
       </button>
-      <input class="volume-control" type="range" min="0" max="100" value="100" step="1" aria-label="Ticking sound volume">
+      <input class="volume-control" type="range" min="0" max="100" value="100" step="1" aria-label="Sound volume">
     </div>
 
     <audio id="clock-tick" src="assets/audio/clock-tick.m4a?v=2" preload="auto"></audio>
+    <audio id="doomsday-finale" preload="auto">
+      <source src="assets/audio/doomsday-finale.mp4" type="audio/mp4">
+    </audio>
   </main>
 
   <script src="script.js"></script>

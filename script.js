@@ -9,14 +9,16 @@ const elements = {
   minutes: document.querySelector("#minutes"),
   seconds: document.querySelector("#seconds"),
   clock: document.querySelector(".clock"),
-  released: document.querySelector("#released"),
+  title: document.querySelector("#countdown-title"),
   tickAudio: document.querySelector("#clock-tick"),
+  finaleAudio: document.querySelector("#doomsday-finale"),
   soundToggle: document.querySelector(".sound-toggle"),
   volumeControl: document.querySelector(".volume-control"),
 };
 
 let soundEnabled = true;
 let lastRenderedSecond = null;
+let finaleStarted = false;
 
 const backgrounds = [
   { src: "assets/doomsday-throne-hall.jpg", position: "50% 62%" },
@@ -141,8 +143,9 @@ function renderCountdown() {
       if (element?.classList?.contains("clock__number")) element.textContent = "00";
     });
     elements.clock.hidden = true;
-    elements.released.hidden = false;
-    document.title = "Now Showing — Doomsday";
+    elements.title.textContent = "Doomsday Is Here";
+    document.title = "Doomsday Is Here";
+    startFinale();
     return;
   }
 
@@ -162,10 +165,36 @@ function renderCountdown() {
   document.title = `${pad(parts.days)}d ${pad(parts.hours)}h ${pad(parts.minutes)}m — Doomsday`;
 }
 
-elements.tickAudio.volume = Number(elements.volumeControl.value) / 100;
+function setAudioVolume() {
+  const volume = Number(elements.volumeControl.value) / 100;
+  elements.tickAudio.volume = volume;
+  elements.finaleAudio.volume = volume;
+}
+
+function startFinale() {
+  if (finaleStarted) return;
+  finaleStarted = true;
+  elements.tickAudio.pause();
+  elements.tickAudio.currentTime = 0;
+
+  if (soundEnabled) elements.finaleAudio.play().catch(() => {});
+}
+
+function playCurrentSound() {
+  if (new Date() >= TARGET_DATE) {
+    if (elements.finaleAudio.ended) elements.finaleAudio.currentTime = 0;
+    elements.finaleAudio.play().catch(() => {});
+    return;
+  }
+
+  elements.tickAudio.currentTime = 0;
+  elements.tickAudio.play().catch(() => {});
+}
+
+setAudioVolume();
 elements.volumeControl.setAttribute("aria-valuetext", `${elements.volumeControl.value}%`);
 elements.volumeControl.addEventListener("input", () => {
-  elements.tickAudio.volume = Number(elements.volumeControl.value) / 100;
+  setAudioVolume();
   elements.volumeControl.setAttribute("aria-valuetext", `${elements.volumeControl.value}%`);
 });
 
@@ -174,22 +203,21 @@ elements.soundToggle.addEventListener("click", () => {
   elements.soundToggle.setAttribute("aria-pressed", String(soundEnabled));
   elements.soundToggle.setAttribute(
     "aria-label",
-    soundEnabled ? "Turn ticking sound off" : "Turn ticking sound on",
+    soundEnabled ? "Turn sound off" : "Turn sound on",
   );
 
   if (soundEnabled) {
-    elements.tickAudio.currentTime = 0;
-    elements.tickAudio.play().catch(() => {});
+    playCurrentSound();
   } else {
     elements.tickAudio.pause();
     elements.tickAudio.currentTime = 0;
+    elements.finaleAudio.pause();
   }
 });
 
 function unlockTickingAudio() {
   if (!soundEnabled) return;
-  elements.tickAudio.currentTime = 0;
-  elements.tickAudio.play().catch(() => {});
+  playCurrentSound();
 }
 
 document.addEventListener("pointerdown", unlockTickingAudio, { once: true });
