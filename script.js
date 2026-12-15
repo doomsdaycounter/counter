@@ -166,14 +166,27 @@ function getTimeParts(now, target) {
   return { months, days, hours, minutes, seconds };
 }
 
+function getElapsedParts(now, target) {
+  let elapsed = now - target;
+  const days = Math.floor(elapsed / 86_400_000);
+  elapsed %= 86_400_000;
+  const hours = Math.floor(elapsed / 3_600_000);
+  elapsed %= 3_600_000;
+  const minutes = Math.floor(elapsed / 60_000);
+  const seconds = Math.floor((elapsed % 60_000) / 1_000);
+
+  return { months: 0, days, hours, minutes, seconds };
+}
+
 function renderCountdown() {
   const now = new Date();
 
   if (now >= TARGET_DATE) {
-    Object.values(elements).forEach((element) => {
-      if (element?.classList?.contains("clock__number")) element.textContent = "00";
-    });
-    elements.clock.hidden = true;
+    const elapsedParts = getElapsedParts(now, TARGET_DATE);
+    for (const [unit, value] of Object.entries(elapsedParts)) {
+      elements[unit].textContent = pad(value);
+    }
+    elements.clock.hidden = false;
     elements.hero.classList.add("is-finale");
     elements.title.textContent = "Doomsday Is Here";
     document.title = "Doomsday Is Here";

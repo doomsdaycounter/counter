@@ -102,12 +102,12 @@ h1 {
 }
 
 .hero.is-finale h1 {
-  max-width: 14ch;
+  max-width: none;
   margin: 0 auto;
-  font-size: clamp(3rem, 7vw, 7rem);
-  letter-spacing: 0.12em;
+  font-size: clamp(1.65rem, 6vw, 7rem);
+  letter-spacing: 0.1em;
   line-height: 0.95;
-  text-wrap: balance;
+  white-space: nowrap;
 }
 
 .clock {
