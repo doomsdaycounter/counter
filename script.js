@@ -13,6 +13,7 @@ const elements = {
   seconds: document.querySelector("#seconds"),
   clock: document.querySelector(".clock"),
   title: document.querySelector("#countdown-title"),
+  hero: document.querySelector(".hero"),
   tickAudio: document.querySelector("#clock-tick"),
   finaleAudio: document.querySelector("#doomsday-finale"),
   soundToggle: document.querySelector(".sound-toggle"),
@@ -22,6 +23,7 @@ const elements = {
 let soundEnabled = true;
 let lastRenderedSecond = null;
 let finaleStarted = false;
+let finaleFinished = false;
 
 const backgrounds = [
   { src: "assets/doomsday-throne-hall.jpg", position: "50% 62%" },
@@ -172,6 +174,7 @@ function renderCountdown() {
       if (element?.classList?.contains("clock__number")) element.textContent = "00";
     });
     elements.clock.hidden = true;
+    elements.hero.classList.add("is-finale");
     elements.title.textContent = "Doomsday Is Here";
     document.title = "Doomsday Is Here";
     startFinale();
@@ -207,19 +210,22 @@ function startFinale() {
   elements.tickAudio.pause();
   elements.tickAudio.currentTime = 0;
 
-  if (soundEnabled) elements.finaleAudio.play().catch(() => {});
+  if (soundEnabled && !finaleFinished) elements.finaleAudio.play().catch(() => {});
 }
 
 function playCurrentSound() {
   if (new Date() >= TARGET_DATE) {
-    if (elements.finaleAudio.ended) elements.finaleAudio.currentTime = 0;
-    elements.finaleAudio.play().catch(() => {});
+    if (!finaleFinished) elements.finaleAudio.play().catch(() => {});
     return;
   }
 
   elements.tickAudio.currentTime = 0;
   elements.tickAudio.play().catch(() => {});
 }
+
+elements.finaleAudio.addEventListener("ended", () => {
+  finaleFinished = true;
+});
 
 setAudioVolume();
 elements.volumeControl.setAttribute("aria-valuetext", `${elements.volumeControl.value}%`);
