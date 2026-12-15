@@ -28,8 +28,8 @@ const backgrounds = [
 ];
 
 const finaleBackground = {
-  src: "assets/doomsday-finale-bg.png",
-  position: "50% 50%",
+  src: "assets/doomsday-green-hq.png",
+  position: "50% 20%",
 };
 
 const backgroundLayers = [
