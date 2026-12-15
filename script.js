@@ -27,6 +27,11 @@ const backgrounds = [
   { src: "assets/doomsday-green-hq.png", position: "50% 20%" },
 ];
 
+const finaleBackground = {
+  src: "assets/doomsday-finale-bg.png",
+  position: "50% 50%",
+};
+
 const backgroundLayers = [
   document.querySelector(".hero__image--a"),
   document.querySelector(".hero__image--b"),
@@ -65,11 +70,32 @@ function showScheduledBackground(instant = false) {
   else window.setTimeout(reveal, 60);
 }
 
+function showFinaleBackground(instant = false) {
+  if (currentBackgroundIndex === "finale") return;
+
+  const incomingLayer = backgroundLayers[instant ? visibleBackgroundLayer : 1 - visibleBackgroundLayer];
+  const outgoingLayer = backgroundLayers[visibleBackgroundLayer];
+
+  incomingLayer.style.backgroundImage = `url("${finaleBackground.src}")`;
+  incomingLayer.style.backgroundPosition = finaleBackground.position;
+
+  const reveal = () => {
+    incomingLayer.classList.add("is-visible");
+    if (!instant) outgoingLayer.classList.remove("is-visible");
+    visibleBackgroundLayer = backgroundLayers.indexOf(incomingLayer);
+    currentBackgroundIndex = "finale";
+  };
+
+  if (instant) reveal();
+  else window.setTimeout(reveal, 60);
+}
+
 function scheduleBackgroundChange() {
   const interval = 1_800_000;
   const delay = interval - (Date.now() % interval) + 80;
   window.setTimeout(() => {
-    showScheduledBackground();
+    if (new Date() >= TARGET_DATE) showFinaleBackground();
+    else showScheduledBackground();
     scheduleBackgroundChange();
   }, delay);
 }
@@ -174,6 +200,7 @@ function setAudioVolume() {
 function startFinale() {
   if (finaleStarted) return;
   finaleStarted = true;
+  showFinaleBackground();
   elements.tickAudio.pause();
   elements.tickAudio.currentTime = 0;
 
@@ -230,6 +257,7 @@ function scheduleCountdownUpdate() {
 }
 
 createParticles();
-showScheduledBackground(true);
+if (new Date() >= TARGET_DATE) showFinaleBackground(true);
+else showScheduledBackground(true);
 scheduleBackgroundChange();
 scheduleCountdownUpdate();
