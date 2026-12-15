@@ -191,6 +191,13 @@ function renderCountdown() {
     elements.title.textContent = "Doomsday Is Here";
     document.title = "Doomsday Is Here";
     startFinale();
+
+    const currentSecond = Math.floor(now.getTime() / 1_000);
+    if (soundEnabled && finaleFinished && lastRenderedSecond !== null && currentSecond !== lastRenderedSecond) {
+      elements.tickAudio.currentTime = 0;
+      elements.tickAudio.play().catch(() => {});
+    }
+    lastRenderedSecond = currentSecond;
     return;
   }
 
@@ -228,7 +235,12 @@ function startFinale() {
 
 function playCurrentSound() {
   if (new Date() >= TARGET_DATE) {
-    if (!finaleFinished) elements.finaleAudio.play().catch(() => {});
+    if (!finaleFinished) {
+      elements.finaleAudio.play().catch(() => {});
+    } else {
+      elements.tickAudio.currentTime = 0;
+      elements.tickAudio.play().catch(() => {});
+    }
     return;
   }
 
